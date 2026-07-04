@@ -7,7 +7,10 @@ from flask import Flask, request, jsonify, g
 from flask_cors import CORS
 from functools import wraps
 import requests
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 app = Flask(__name__)
 
 CORS(
@@ -18,14 +21,15 @@ CORS(
         }
     }
 )
+CLIENT_ID = os.getenv("CLIENT_ID")
+CLIENT_SECRET = os.getenv("CLIENT_SECRET")
 
-CLIENT_ID = "376495012201964967"
-CLIENT_SECRET = "OzToG1avh6svULa7wV4LppF2M0esam6uHFtlbgjX2JzL1i0kwYAjnoiABFTkHHlf"
+CLIENT_ID2 = os.getenv("CLIENT_ID2")
+CLIENT_SECRET2 = os.getenv("CLIENT_SECRET2")
 
-CLIENT_ID2="377539870287107682"
-CLIENT_SECRET2="hK8hzvtM4pGujeo5bcxuBYXRjlTmhfW1FtvHadUOvBtWshq8MZ6NNoz2p3O5nPjd"
-SERVICE_USER_CLIENT_ID="ats-service"
-SERVICE_USER_CLIENT_SECRET="1hucPX5BSfRWBKhcIhfygtpNnDB5o0Fvg8fxi0b5ofWwqrTSPzikTi2YQXytOtY6"
+SERVICE_USER_CLIENT_ID = os.getenv("SERVICE_USER_CLIENT_ID")
+SERVICE_USER_CLIENT_SECRET = os.getenv("SERVICE_USER_CLIENT_SECRET")
+
 INTROSPECTION_ENDPOINT = (
     "https://eshwar-instance-d3tgbk.us1.zitadel.cloud/oauth/v2/introspect"
 )
